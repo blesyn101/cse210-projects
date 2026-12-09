@@ -149,6 +149,7 @@ public class GoalManager
                 goal.RecordEvent();
                 _score += goal.GetPoints();
 
+                // Check if the goal is a ChecklistGoal and if it is complete, then add the bonus points
                 if (goal is ChecklistGoal && goal.IsComplete())
                 {
                     ChecklistGoal checklistGoal = (ChecklistGoal)goal;
