@@ -129,7 +129,37 @@ public class GoalManager
 
     public void RecordEvent()
     {
-        
+        ListGoalNames();
+        Console.Write("Which goal did you accomplish? ");
+        int choice = int.Parse(Console.ReadLine()); //read user input for goal accomplishment and convert to int
+
+        if (choice > 0 && choice <= _goals.Count)
+        {
+            Goal goal = _goals[choice - 1]; // Get the selected goal 
+
+            if (goal.IsComplete())
+            {
+                Console.WriteLine("The goal has already been completed.");
+            } else
+            {
+                goal.RecordEvent();
+                _score += goal.GetPoints();
+
+                if (goal is ChecklistGoal && goal.IsComplete())
+                {
+                    ChecklistGoal checklistGoal = (ChecklistGoal)goal;
+                    _score += checklistGoal.GetBonus();
+                }
+
+                Console.WriteLine($"Congratulations! You have earned {goal.GetPoints()} points.");
+                Console.WriteLine();
+                Console.WriteLine($"You now have {_score} points.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid goal selection.");
+        }
     }
 
     public void SaveGoals()

@@ -12,6 +12,10 @@ public class ChecklistGoal : Goal
         _target = target;
         _bonus = bonus;
     }
+    public int GetBonus()
+    {
+        return _bonus;
+    }
     // methods
     public override void RecordEvent()
     {
