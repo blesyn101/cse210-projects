@@ -1,0 +1,3 @@
+0
+SimpleGoal:assignment,do my cse210 assignment,100,False
+EternalGoal:read my bible,eph 2vs4,10
