@@ -20,6 +20,10 @@ public class GoalManager
 
         while (choice != 6)
         {
+            DisplayPlayerInfo();
+
+            Console.WriteLine();
+
             // Menu display
             Console.WriteLine("Menu Options:");
             Console.WriteLine("1. Create New Goal");
@@ -163,14 +167,111 @@ public class GoalManager
     }
 
     public void SaveGoals()
+{
+    // Ask the user for the name of the file.
+    Console.Write("What is the filename for the goal file? ");
+    string filename = Console.ReadLine();
+
+    // Create a text file and write the player's score.
+    using (StreamWriter outputFile = new StreamWriter(filename))
     {
-        
+        outputFile.WriteLine(_score);
+
+        // Go through each goal and save its string representation.
+        foreach (Goal goal in _goals)
+        {
+            outputFile.WriteLine(goal.GetStringRepresentation());
+        }
     }
 
+    Console.WriteLine("Goals saved successfully.");
+}
+
     public void LoadGoals()
+{
+    // Ask the user for the name of the file to load.
+    Console.Write("What is the filename for the goal file? ");
+    string filename = Console.ReadLine();
+
+    // Check if the file exists before loading it.
+    if (File.Exists(filename))
     {
-        
+
+    // Read all the lines from the text file.
+    string[] lines = File.ReadAllLines(filename);
+
+    _goals.Clear(); // Clear the current goals before loading the saved ones.
+
+    foreach (string line in lines)
+    {
+        string[] parts = line.Split(":"); // Split the line to identify the goal type and its details.
+
+        if (parts[0] == "SimpleGoal")
+        {
+            string[] details = parts[1].Split(",");
+
+            // Create a simple goal using its saved information
+            SimpleGoal goal = new SimpleGoal(
+                details[0],
+                details[1],
+                int.Parse(details[2])
+            );
+
+            if (bool.Parse(details[3]))
+            {
+                goal.RecordEvent();
+            }
+
+            _goals.Add(goal);
+        }
+        else if (parts[0] == "EternalGoal")
+        {
+            string[] details = parts[1].Split(",");
+
+            // Create an eternal goal using its saved information.
+            EternalGoal goal = new EternalGoal(
+                details[0],
+                details[1],
+                int.Parse(details[2])
+            );
+
+            _goals.Add(goal);
+        }
+        else if (parts[0] == "ChecklistGoal")
+        {
+            string[] details = parts[1].Split(",");
+
+            // Create a checklist goal using its saved information
+            ChecklistGoal goal = new ChecklistGoal(
+                details[0],
+                details[1],
+                int.Parse(details[2]),
+                int.Parse(details[4]),
+                int.Parse(details[5])
+            );
+
+            int amountCompleted = int.Parse(details[3]);
+
+            for (int i = 0; i < amountCompleted; i++)
+            {
+                goal.RecordEvent();
+            }
+
+            _goals.Add(goal);
+        }
+        else
+        {
+            _score = int.Parse(line);
+        }
     }
+
+        Console.WriteLine("Goals loaded successfully.");
+    }
+    else
+    {
+        Console.WriteLine("File not found. Please save your goals first.");
+    }
+}
 
 
 }
